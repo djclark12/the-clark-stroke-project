@@ -1,0 +1,98 @@
+---
+import PageHero from "@/components/ui/PageHero.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title="Privacy Policy Draft"
+  description="Starter privacy policy draft requiring legal review."
+>
+  <PageHero
+    compact
+    eyebrow="Starter draft requiring legal review"
+    title="Privacy policy"
+    description="This draft describes the information this project is designed to collect and avoid collecting."
+  />
+  <article class="container section-band grid gap-6">
+    <p class="panel bg-gold-100/70 p-4 font-bold">
+      This is a starter draft requiring professional legal review before launch.
+    </p>
+    <section class="grid gap-3">
+      <h2 class="font-serif text-3xl">Information collected</h2>
+      <p>
+        The project collects only information submitted through forms: contact
+        name, email, topic, message, newsletter email, volunteer interest
+        details, resource suggestions, and broken-link reports.
+      </p>
+    </section>
+    <section class="grid gap-3">
+      <h2 class="font-serif text-3xl">Why it is collected</h2>
+      <p>
+        Information is used to respond to messages, manage newsletter consent,
+        review volunteer interest, review resource suggestions, and correct
+        resource listings.
+      </p>
+    </section>
+    <section class="grid gap-3">
+      <h2 class="font-serif text-3xl">Cloudflare services used</h2>
+      <p>
+        The site is designed for Cloudflare Workers, static assets, D1 database
+        storage, Turnstile spam protection, and Cloudflare Web Analytics when a
+        token is configured.
+      </p>
+    </section>
+    <section class="grid gap-3">
+      <h2 class="font-serif text-3xl">Email provider</h2>
+      <p>
+        Transactional email is configured through [EMAIL_SERVICE_PROVIDER]. The
+        provider is used for confirmations, unsubscribe links, and operational
+        notifications.
+      </p>
+    </section>
+    <section class="grid gap-3">
+      <h2 class="font-serif text-3xl">Retention and deletion</h2>
+      <p>
+        Contact submissions are retained for {
+          siteConfig.dataRetention.contactSubmissionDays
+        }
+        days, volunteer interest for {
+          siteConfig.dataRetention.volunteerInterestDays
+        }
+        days, and resource suggestions for {
+          siteConfig.dataRetention.resourceSuggestionDays
+        }
+        days unless a shorter period is required. Deletion requests can be sent to
+        {` ${siteConfig.contactEmail}`}.
+      </p>
+    </section>
+    <section class="grid gap-3">
+      <h2 class="font-serif text-3xl">
+        Data the project does not intentionally collect
+      </h2>
+      <p>
+        Do not submit medical records, diagnoses, medication lists, insurance
+        identifiers, Social Security numbers, government identifiers, exact
+        birth dates, payment details, medical images, or detailed patient
+        histories.
+      </p>
+      <p>
+        This project does not claim HIPAA compliance and does not claim to be a
+        covered entity or business associate.
+      </p>
+    </section>
+    <section class="grid gap-3">
+      <h2 class="font-serif text-3xl">
+        Cookies, analytics, and third-party links
+      </h2>
+      <p>
+        The site does not use advertising pixels, session replay, or heat maps.
+        Cloudflare Web Analytics may be loaded only when configured. External
+        links lead to third-party websites with their own privacy practices.
+      </p>
+      <p>The project does not sell personal information.</p>
+    </section>
+  </article>
+</BaseLayout>

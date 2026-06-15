@@ -1,0 +1,39 @@
+---
+import PageHero from "@/components/ui/PageHero.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title="Terms Draft"
+  description="Starter terms draft requiring legal review."
+>
+  <PageHero
+    compact
+    eyebrow="Starter draft requiring legal review"
+    title="Terms of use"
+    description={`Terms for using ${siteConfig.projectName}.`}
+  />
+  <article class="container section-band grid gap-5">
+    <p class="panel bg-gold-100/70 p-4 font-bold">
+      This is a starter draft requiring professional legal review before launch.
+    </p>
+    <h2 class="font-serif text-3xl">Educational use</h2>
+    <p>
+      This website provides educational and navigational information. It does
+      not provide medical, legal, financial, or mental-health advice.
+    </p>
+    <h2 class="font-serif text-3xl">No professional relationship</h2>
+    <p>
+      Using this site or submitting a form does not create a professional,
+      clinical, employment, volunteer, partnership, or fiduciary relationship.
+    </p>
+    <h2 class="font-serif text-3xl">External links</h2>
+    <p>
+      External organizations control their own content, eligibility rules,
+      costs, privacy practices, and availability.
+    </p>
+  </article>
+</BaseLayout>

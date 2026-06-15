@@ -1,0 +1,49 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { formatDate } from "@/lib/dates";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const updates = await getCollection("updates");
+  return updates
+    .filter((update) => !update.data.draft)
+    .map((update) => ({
+      params: { slug: update.id.replace(/\.mdx?$/, "") },
+      props: { update },
+    }));
+}
+
+interface Props {
+  update: CollectionEntry<"updates">;
+}
+
+const { update } = Astro.props;
+const { Content } = await render(update);
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: update.data.title,
+  description: update.data.description,
+  datePublished: update.data.date.toISOString(),
+  dateModified: (update.data.updatedDate || update.data.date).toISOString(),
+  author: { "@type": "Person", name: update.data.author },
+};
+---
+
+<BaseLayout
+  title={update.data.title}
+  description={update.data.description}
+  type="article"
+  structuredData={structuredData}
+>
+  <article class="container section-band grid gap-6">
+    <p class="eyebrow">{formatDate(update.data.date)}</p>
+    <h1 class="font-serif text-4xl sm:text-5xl">{update.data.title}</h1>
+    <p class="measure text-xl text-ink-800">{update.data.description}</p>
+    <div class="prose max-w-none">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

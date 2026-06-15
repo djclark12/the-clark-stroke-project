@@ -1,0 +1,34 @@
+---
+import PageHero from "@/components/ui/PageHero.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title="Medical Disclaimer Draft"
+  description="Starter medical disclaimer requiring legal and clinical review."
+>
+  <PageHero
+    compact
+    eyebrow="Starter draft requiring review"
+    title="Medical disclaimer"
+    description="This website cannot diagnose symptoms, recommend treatment, or replace qualified medical care."
+  />
+  <article class="container section-band grid gap-5">
+    <p class="panel bg-gold-100/70 p-4 font-bold">
+      This is a starter draft requiring professional legal and clinical review
+      before launch.
+    </p>
+    <p>
+      If you think someone may be having a stroke in the United States, call 911
+      immediately. Do not wait for website information, email responses, or form
+      replies.
+    </p>
+    <p>
+      Educational pages are general information only. They cannot evaluate an
+      individual visitor, recommend a care plan, or replace advice from
+      qualified clinicians.
+    </p>
+  </article>
+</BaseLayout>

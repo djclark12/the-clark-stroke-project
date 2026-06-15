@@ -1,0 +1,217 @@
+---
+import EmptyState from "@/components/ui/EmptyState.astro";
+import type { CollectionEntry } from "astro:content";
+import ResourceCard from "./ResourceCard.astro";
+import ResourceFilters from "./ResourceFilters.astro";
+import ResourceSearch from "./ResourceSearch.astro";
+
+interface Props {
+  resources: CollectionEntry<"resources">[];
+}
+
+const { resources } = Astro.props;
+const devBadge = import.meta.env.DEV;
+---
+
+<section class="container section-band" data-resource-directory>
+  <div class="grid gap-8 lg:grid-cols-[300px_1fr]">
+    <aside class="no-print grid gap-5 self-start">
+      <ResourceSearch />
+      <ResourceFilters />
+      <div class="panel grid gap-3 p-4">
+        <a class="button button-primary" href="/get-involved#suggest-resource"
+          >Suggest a resource</a
+        >
+        <a class="button button-secondary" href="/contact?topic=Website%20issue"
+          >Report a broken or outdated link</a
+        >
+      </div>
+    </aside>
+    <div class="grid gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p class="font-bold" aria-live="polite" data-result-count>
+          {resources.length} resources
+        </p>
+        <p class="hint">
+          Results are rendered in HTML and can be filtered without losing the
+          page.
+        </p>
+      </div>
+      <div class="grid gap-5" data-results>
+        {
+          resources.length > 0 ? (
+            resources.map((resource) => (
+              <ResourceCard resource={resource} devBadge={devBadge} />
+            ))
+          ) : (
+            <EmptyState
+              title="No published resources yet"
+              message="Draft resources are being reviewed before publication. You can suggest a resource for review."
+              actionHref="/get-involved#suggest-resource"
+              actionLabel="Suggest a resource"
+            />
+          )
+        }
+      </div>
+      <div class="hidden" data-empty-results>
+        <EmptyState
+          title="No resources match these filters"
+          message="Try removing a filter, searching a broader topic, or suggesting a resource the project should review."
+          actionHref="/get-involved#suggest-resource"
+          actionLabel="Suggest a resource"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const directory = document.querySelector<HTMLElement>(
+    "[data-resource-directory]",
+  );
+  if (directory) {
+    const search = directory.querySelector<HTMLInputElement>(
+      "[data-resource-search]",
+    );
+    const filters = Array.from(
+      directory.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+        "[data-filter]",
+      ),
+    );
+    const sort = directory.querySelector<HTMLSelectElement>("[data-sort]");
+    const cards = Array.from(
+      directory.querySelectorAll<HTMLElement>("[data-resource-card]"),
+    );
+    const count = directory.querySelector<HTMLElement>("[data-result-count]");
+    const empty = directory.querySelector<HTMLElement>("[data-empty-results]");
+    const results = directory.querySelector<HTMLElement>("[data-results]");
+    const clear = directory.querySelector<HTMLButtonElement>(
+      "[data-clear-filters]",
+    );
+
+    function selectedValues(name: string) {
+      return filters
+        .filter((filter) => filter.name === name)
+        .flatMap((filter) => {
+          if (
+            filter instanceof HTMLInputElement &&
+            filter.type === "checkbox"
+          ) {
+            return filter.checked ? [filter.value.toLowerCase()] : [];
+          }
+          return filter.value ? [filter.value.toLowerCase()] : [];
+        });
+    }
+
+    function hydrateFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      if (search) search.value = params.get("q") || "";
+      filters.forEach((filter) => {
+        const values = params
+          .getAll(filter.name)
+          .map((value) => value.toLowerCase());
+        if (filter instanceof HTMLInputElement && filter.type === "checkbox") {
+          filter.checked = values.includes(filter.value.toLowerCase());
+        } else {
+          filter.value = params.get(filter.name) || "";
+        }
+      });
+      if (sort) sort.value = params.get("sort") || "relevance";
+    }
+
+    function updateUrl() {
+      const params = new URLSearchParams();
+      if (search?.value) params.set("q", search.value);
+      filters.forEach((filter) => {
+        if (filter instanceof HTMLInputElement && filter.type === "checkbox") {
+          if (filter.checked) params.append(filter.name, filter.value);
+        } else if (filter.value) {
+          params.set(filter.name, filter.value);
+        }
+      });
+      if (sort?.value && sort.value !== "relevance")
+        params.set("sort", sort.value);
+      const query = params.toString();
+      history.replaceState(
+        null,
+        "",
+        query ? `?${query}` : window.location.pathname,
+      );
+    }
+
+    function includesAny(source: string | undefined, values: string[]) {
+      return (
+        values.length === 0 || values.some((value) => source?.includes(value))
+      );
+    }
+
+    function applyFilters() {
+      const query = (search?.value || "").trim().toLowerCase();
+      const topics = selectedValues("topic");
+      const audiences = selectedValues("audience");
+      const types = selectedValues("type");
+      const geography = selectedValues("geography");
+      const cost = selectedValues("cost");
+      const language = selectedValues("language");
+      const delivery = selectedValues("delivery");
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const haystack = `${card.dataset.title} ${card.dataset.summary} ${card.dataset.topics}`;
+        const matches =
+          (!query || haystack.includes(query)) &&
+          includesAny(card.dataset.topics, topics) &&
+          includesAny(card.dataset.audiences, audiences) &&
+          includesAny(card.dataset.types, types) &&
+          includesAny(card.dataset.geography, geography) &&
+          includesAny(card.dataset.cost, cost) &&
+          includesAny(card.dataset.languages, language) &&
+          includesAny(card.dataset.delivery, delivery);
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      });
+
+      const visibleCards = cards.filter((card) => !card.hidden);
+      if (sort?.value === "alpha") {
+        visibleCards
+          .sort((a, b) =>
+            (a.dataset.title || "").localeCompare(b.dataset.title || ""),
+          )
+          .forEach((card) => results?.appendChild(card));
+      } else if (sort?.value === "reviewed") {
+        visibleCards
+          .sort(
+            (a, b) =>
+              Date.parse(b.dataset.reviewed || "") -
+              Date.parse(a.dataset.reviewed || ""),
+          )
+          .forEach((card) => results?.appendChild(card));
+      }
+
+      if (count)
+        count.textContent = `${visible} ${visible === 1 ? "resource" : "resources"}`;
+      if (empty) empty.classList.toggle("hidden", visible !== 0);
+      updateUrl();
+    }
+
+    hydrateFromUrl();
+    applyFilters();
+    search?.addEventListener("input", applyFilters);
+    filters.forEach((filter) =>
+      filter.addEventListener("change", applyFilters),
+    );
+    sort?.addEventListener("change", applyFilters);
+    clear?.addEventListener("click", () => {
+      if (search) search.value = "";
+      filters.forEach((filter) => {
+        if (filter instanceof HTMLInputElement && filter.type === "checkbox") {
+          filter.checked = false;
+        } else {
+          filter.value = "";
+        }
+      });
+      if (sort) sort.value = "relevance";
+      applyFilters();
+    });
+  }
+</script>

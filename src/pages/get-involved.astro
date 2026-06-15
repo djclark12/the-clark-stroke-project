@@ -1,0 +1,59 @@
+---
+import NewsletterForm from "@/components/forms/NewsletterForm.astro";
+import ResourceSuggestionForm from "@/components/forms/ResourceSuggestionForm.astro";
+import VolunteerForm from "@/components/forms/VolunteerForm.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title="Get Involved"
+  description="Join updates, volunteer, suggest resources, share expertise, explore partnerships, and express interest in future fundraising."
+>
+  <PageHero
+    compact
+    eyebrow="Get involved"
+    title="Help build a trustworthy resource community"
+    description="Choose a practical way to help. This page does not include donation functionality."
+  />
+  <section class="container section-band grid gap-10">
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        [
+          "Join project updates",
+          "Volunteer",
+          "Suggest resources",
+          "Share professional expertise",
+          "Partner as a community organization",
+          "Share the website",
+          "Express interest in future fundraising",
+        ].map((item) => (
+          <article class="panel p-5">
+            <h2 class="text-2xl">{item}</h2>
+            <p class="mt-2 text-ink-800">
+              This action helps the project grow without creating a medical,
+              employment, volunteer, or partnership relationship by submission
+              alone.
+            </p>
+          </article>
+        ))
+      }
+    </div>
+    <section id="updates"><NewsletterForm /></section>
+    <section id="volunteer"><VolunteerForm /></section>
+    <section><ResourceSuggestionForm /></section>
+    <section id="partnerships" class="panel p-5">
+      <h2 class="mb-3 text-2xl">Partnership interest</h2>
+      <p>
+        Formal partnerships will be published only after confirmation. Use the
+        contact page to start a conversation about resource review, outreach,
+        accessibility, translation, or clinical review.
+      </p>
+      <a class="button button-secondary mt-4" href="/contact?topic=Partnership"
+        >Contact about partnership</a
+      >
+    </section>
+  </section>
+</BaseLayout>

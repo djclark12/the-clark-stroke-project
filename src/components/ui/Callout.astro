@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  tone?: "teal" | "gold" | "coral" | "plain";
+}
+
+const { title, tone = "teal" } = Astro.props;
+const classes = {
+  teal: "border-teal-700/18 bg-teal-100/72",
+  gold: "border-gold-600/22 bg-gold-100/72",
+  coral: "border-coral-700/20 bg-coral-100/72",
+  plain: "border-ink-950/10 bg-white/76",
+};
+---
+
+<aside class={`panel grid gap-3 p-5 ${classes[tone]}`}>
+  <h2 class="text-xl">{title}</h2>
+  <div class="text-ink-800">
+    <slot />
+  </div>
+</aside>

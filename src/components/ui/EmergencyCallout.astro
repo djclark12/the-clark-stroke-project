@@ -1,0 +1,23 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = "If stroke symptoms are present, call 911 now." } = Astro.props;
+---
+
+<aside
+  class="border-y-4 border-coral-700 bg-coral-100 px-4 py-6 text-ink-950"
+  role="note"
+>
+  <div class="container grid gap-3">
+    <h2 class="text-2xl">{title}</h2>
+    <p class="measure font-semibold">
+      Do not wait to see if symptoms improve. Do not drive yourself. Note the
+      time symptoms began and tell emergency responders.
+    </p>
+    <a class="button button-primary w-fit bg-coral-700" href="tel:911"
+      >Call 911</a
+    >
+  </div>
+</aside>

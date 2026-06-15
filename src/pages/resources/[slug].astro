@@ -1,0 +1,167 @@
+---
+import BrokenLinkReportForm from "@/components/forms/BrokenLinkReportForm.astro";
+import ExternalLink from "@/components/ui/ExternalLink.astro";
+import MedicalDisclaimer from "@/components/ui/MedicalDisclaimer.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import ProjectStatusNotice from "@/components/ui/ProjectStatusNotice.astro";
+import SourceList from "@/components/ui/SourceList.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { formatDate } from "@/lib/dates";
+import { isVisibleResource, sortResourceEntries } from "@/lib/resources/filter";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const resources = await getCollection("resources");
+  return resources
+    .filter((resource) => isVisibleResource(resource.data, import.meta.env.DEV))
+    .map((resource) => ({
+      params: { slug: resource.data.slug },
+      props: { resource },
+    }));
+}
+
+interface Props {
+  resource: CollectionEntry<"resources">;
+}
+
+const { resource } = Astro.props;
+const { Content } = await render(resource);
+const allResources = await getCollection("resources");
+const related = sortResourceEntries(
+  allResources.filter(
+    (entry) =>
+      entry.data.slug !== resource.data.slug &&
+      entry.data.status === "published" &&
+      entry.data.topics.some((topic) => resource.data.topics.includes(topic)),
+  ),
+).slice(0, 3);
+---
+
+<BaseLayout title={resource.data.title} description={resource.data.summary}>
+  <PageHero
+    compact
+    eyebrow={resource.data.organization}
+    title={resource.data.title}
+    description={resource.data.summary}
+    actions={[
+      { href: resource.data.officialUrl, label: "Visit official website" },
+    ]}
+  />
+  <article class="container section-band grid gap-8 lg:grid-cols-[1fr_320px]">
+    <div class="grid gap-8">
+      <section class="prose max-w-none">
+        <Content />
+      </section>
+      <section class="grid gap-4">
+        <h2 class="font-serif text-3xl">Who it may help</h2>
+        <p>{resource.data.audiences.join(", ")}</p>
+      </section>
+      <section class="grid gap-4">
+        <h2 class="font-serif text-3xl">Services offered</h2>
+        <p>
+          {resource.data.resourceTypes.join(", ")} related to {
+            resource.data.topics.join(", ")
+          }.
+        </p>
+      </section>
+      <section class="grid gap-4">
+        <h2 class="font-serif text-3xl">Eligibility and availability</h2>
+        <p>
+          {
+            resource.data.eligibilityNotes ||
+              "Eligibility details should be confirmed directly with the organization."
+          }
+        </p>
+      </section>
+      <MedicalDisclaimer />
+      <section class="panel p-5">
+        <h2 class="mb-3 text-2xl">External-site disclaimer</h2>
+        <p>
+          This project links to external organizations for convenience. External
+          websites control their own content, privacy practices, eligibility
+          rules, costs, and availability.
+        </p>
+      </section>
+      {
+        related.length > 0 && (
+          <section class="grid gap-4">
+            <h2 class="font-serif text-3xl">Related resources</h2>
+            <ul class="grid gap-2">
+              {related.map((entry) => (
+                <li>
+                  <a href={`/resources/${entry.data.slug}`}>
+                    {entry.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      <BrokenLinkReportForm resourceSlug={resource.data.slug} />
+    </div>
+    <aside class="grid gap-5 self-start">
+      <div class="panel grid gap-4 p-5">
+        <h2 class="text-2xl">Resource details</h2>
+        <dl class="grid gap-3 text-sm">
+          <div>
+            <dt class="font-bold text-ink-950">Organization</dt><dd>
+              {resource.data.organization}
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold text-ink-950">Geography</dt><dd
+              class="capitalize"
+            >
+              {resource.data.geography.scope}
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold text-ink-950">Delivery</dt><dd>
+              {resource.data.delivery.join(", ")}
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold text-ink-950">Cost</dt><dd class="capitalize">
+              {resource.data.cost.replace("-", " ")}
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold text-ink-950">Languages</dt><dd>
+              {resource.data.languages?.join(", ") || "Not verified"}
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold text-ink-950">Phone</dt><dd>
+              {resource.data.phone || "Not verified"}
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold text-ink-950">Last reviewed</dt><dd>
+              {formatDate(resource.data.lastReviewed)}
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold text-ink-950">Next review due</dt><dd>
+              {formatDate(resource.data.nextReviewDue)}
+            </dd>
+          </div>
+        </dl>
+        <ExternalLink
+          class="button button-primary"
+          href={resource.data.officialUrl}
+        >
+          Official website
+        </ExternalLink>
+      </div>
+      <ProjectStatusNotice />
+      <SourceList
+        sources={[
+          { label: "Official website", url: resource.data.officialUrl },
+        ]}
+      />
+    </aside>
+  </article>
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+import { ExternalLink as ExternalLinkIcon } from "@lucide/astro";
+
+interface Props {
+  href: string;
+  label?: string;
+  class?: string;
+}
+
+const { href, label, class: className = "" } = Astro.props;
+---
+
+<a class={className} href={href} rel="noopener noreferrer" target="_blank">
+  <slot>{label}</slot>
+  <ExternalLinkIcon class="ml-1 inline size-4" aria-hidden="true" />
+  <span class="sr-only"> Opens an external website</span>
+</a>

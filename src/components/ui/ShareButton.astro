@@ -1,0 +1,44 @@
+---
+interface Props {
+  title: string;
+  text: string;
+}
+
+const { title, text } = Astro.props;
+---
+
+<button
+  type="button"
+  class="button button-secondary no-print"
+  data-share-button
+  data-title={title}
+  data-text={text}
+>
+  Share
+</button>
+<p class="sr-only" aria-live="polite" data-share-status></p>
+
+<script>
+  const shareButton = document.querySelector<HTMLButtonElement>(
+    "[data-share-button]",
+  );
+  const shareStatus = document.querySelector<HTMLElement>(
+    "[data-share-status]",
+  );
+  shareButton?.addEventListener("click", async () => {
+    const title = shareButton.dataset.title || document.title;
+    const text = shareButton.dataset.text || "";
+    const url = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title, text, url });
+        if (shareStatus) shareStatus.textContent = "Share dialog opened.";
+      } else {
+        await navigator.clipboard.writeText(url);
+        if (shareStatus) shareStatus.textContent = "Link copied to clipboard.";
+      }
+    } catch {
+      if (shareStatus) shareStatus.textContent = "Unable to share this page.";
+    }
+  });
+</script>

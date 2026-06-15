@@ -1,0 +1,22 @@
+---
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+
+{
+  siteKey ? (
+    <>
+      <div class="cf-turnstile" data-sitekey={siteKey} />
+      <script
+        is:inline
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+      />
+    </>
+  ) : (
+    <p class="hint">
+      Turnstile is not configured for this environment. Automated tests may use
+      the documented test keys.
+    </p>
+  )
+}

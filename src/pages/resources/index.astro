@@ -1,0 +1,29 @@
+---
+import ResourceDirectory from "@/components/resources/ResourceDirectory.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { isVisibleResource, sortResourceEntries } from "@/lib/resources/filter";
+import { getCollection } from "astro:content";
+
+export const prerender = true;
+
+const allResources = await getCollection("resources");
+const resources = sortResourceEntries(
+  allResources.filter((resource) =>
+    isVisibleResource(resource.data, import.meta.env.DEV),
+  ),
+);
+---
+
+<BaseLayout
+  title="Resource Directory"
+  description="Search and filter stroke education, recovery, caregiver, disability, transportation, benefits, and community-support resources."
+>
+  <PageHero
+    compact
+    eyebrow="Resources"
+    title="Find reviewed stroke and family-support resources"
+    description="Search by topic, audience, type, geography, cost, language, and delivery format. Draft entries are not published until reviewed."
+  />
+  <ResourceDirectory resources={resources} />
+</BaseLayout>

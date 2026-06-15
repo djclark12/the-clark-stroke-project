@@ -1,0 +1,19 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export const prerender = true;
+---
+
+<BaseLayout title="Something Went Wrong" description="A generic error page.">
+  <section class="container section-band grid gap-5 text-center">
+    <p class="eyebrow">Error</p>
+    <h1 class="font-serif text-5xl">Something went wrong</h1>
+    <p class="mx-auto max-w-2xl text-xl text-ink-800">
+      Please try again later. If you were submitting a form, your browser may
+      still have the information available.
+    </p>
+    <a class="button button-primary mx-auto" href="/contact"
+      >Contact the project</a
+    >
+  </section>
+</BaseLayout>

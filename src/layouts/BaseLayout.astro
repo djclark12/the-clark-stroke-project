@@ -1,0 +1,103 @@
+---
+import EmergencyStrip from "@/components/layout/EmergencyStrip.astro";
+import SiteFooter from "@/components/layout/SiteFooter.astro";
+import SiteHeader from "@/components/layout/SiteHeader.astro";
+import SkipLink from "@/components/layout/SkipLink.astro";
+import { siteConfig } from "@/config/site";
+import {
+  absoluteUrl,
+  projectStructuredData,
+  type StructuredData,
+  websiteStructuredData,
+} from "@/lib/seo/metadata";
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: "website" | "article";
+  structuredData?: StructuredData;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  image = "/social/default-card.svg",
+  type = "website",
+  structuredData = [],
+  noindex = false,
+} = Astro.props;
+
+const canonical = absoluteUrl(Astro.url.pathname);
+const fullTitle =
+  title === siteConfig.projectName
+    ? title
+    : `${title} | ${siteConfig.projectName}`;
+const socialImage = absoluteUrl(image);
+const jsonLd = [
+  websiteStructuredData(),
+  projectStructuredData(),
+  ...(Array.isArray(structuredData) ? structuredData : [structuredData]),
+];
+const analyticsToken = import.meta.env.CLOUDFLARE_WEB_ANALYTICS_TOKEN;
+const nonce = Astro.locals.cspNonce;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta
+      name="robots"
+      content={noindex ? "noindex,nofollow" : "index,follow"}
+    />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="theme-color" content="#176b65" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <script
+      is:inline
+      type="application/ld+json"
+      nonce={nonce}
+      set:html={JSON.stringify(jsonLd)}
+    />
+    <script>
+      import "@/components/forms/enhance-forms";
+    </script>
+    {
+      analyticsToken && (
+        <script
+          is:inline
+          src="/analytics-loader.js"
+          defer
+          nonce={nonce}
+          data-token={analyticsToken}
+          data-src="https://static.cloudflareinsights.com/beacon.min.js"
+        />
+      )
+    }
+  </head>
+  <body>
+    <SkipLink />
+    <EmergencyStrip />
+    <SiteHeader />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

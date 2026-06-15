@@ -1,0 +1,74 @@
+---
+import StoryInterestForm from "@/components/forms/StoryInterestForm.astro";
+import EmptyState from "@/components/ui/EmptyState.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import StoryCard from "@/components/ui/StoryCard.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+import { getCollection } from "astro:content";
+
+export const prerender = true;
+
+const stories = (await getCollection("stories")).filter(
+  (story) => story.data.publicationStatus === "published",
+);
+---
+
+<BaseLayout
+  title="Stories"
+  description="A consent-based structure for future survivor and caregiver stories."
+>
+  <PageHero
+    compact
+    eyebrow="Stories"
+    title="Stories will be published only with consent"
+    description="This section is ready for survivor and caregiver stories, but no stories are invented or published without explicit consent and editorial review."
+  />
+  <section class="container section-band grid gap-8">
+    <div class="grid gap-5 lg:grid-cols-2">
+      <div class="grid gap-3">
+        <h2 class="font-serif text-3xl">Why stories matter</h2>
+        <p>
+          Personal stories can reduce isolation and help families recognize that
+          recovery experiences vary. They must be handled with privacy, consent,
+          and care.
+        </p>
+      </div>
+      <div class="grid gap-3">
+        <h2 class="font-serif text-3xl">Privacy and consent</h2>
+        <p>
+          A story is never published unless explicit consent is recorded,
+          display name preference is set, image consent is independently
+          recorded when images are used, and publication status is <strong
+            >published</strong
+          >.
+        </p>
+      </div>
+    </div>
+    {
+      stories.length > 0 ? (
+        <div class="grid gap-5 md:grid-cols-2">
+          {stories.map((story) => (
+            <StoryCard title={story.data.title} summary={story.data.summary} />
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title="No approved stories are published yet"
+          message="This is intentional. Stories require consent, display-name review, image consent when relevant, and editorial approval."
+          actionHref="/contact"
+          actionLabel="Ask about story sharing"
+        />
+      )
+    }
+    <section class="panel p-5">
+      <h2 class="mb-3 text-2xl">Story submission interest</h2>
+      <p>
+        Future story submissions will support anonymous publication, content
+        warning fields, configurable author identity, editorial review, and
+        consent tracking. For now, contact {siteConfig.projectName} to express interest.
+      </p>
+    </section>
+    <StoryInterestForm />
+  </section>
+</BaseLayout>

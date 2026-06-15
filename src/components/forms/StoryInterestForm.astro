@@ -1,0 +1,79 @@
+---
+import FormStatus from "@/components/ui/FormStatus.astro";
+import { siteConfig } from "@/config/site";
+import TurnstileWidget from "./TurnstileWidget.astro";
+---
+
+<form
+  class="panel grid gap-5 p-5"
+  method="post"
+  action="/api/contact"
+  data-enhanced-form
+>
+  <div class="grid gap-2">
+    <h2 class="text-2xl">Story submission interest</h2>
+    <p class="hint">
+      This only expresses interest. A story is not published without separate
+      consent, display-name preference, image consent when relevant, and
+      editorial review.
+    </p>
+  </div>
+  <input type="hidden" name="topic" value="Other" />
+  <div class="grid gap-4 md:grid-cols-2">
+    <div class="field">
+      <label for="story-name">Name</label>
+      <input
+        id="story-name"
+        name="name"
+        autocomplete="name"
+        maxlength="120"
+        required
+      />
+    </div>
+    <div class="field">
+      <label for="story-email">Email</label>
+      <input
+        id="story-email"
+        name="email"
+        type="email"
+        maxlength="254"
+        required
+      />
+    </div>
+  </div>
+  <div class="field">
+    <label for="story-message">What would you like to share?</label>
+    <textarea id="story-message" name="message" maxlength="1600" required
+    ></textarea>
+  </div>
+  <label class="flex items-start gap-2 text-sm">
+    <input
+      class="mt-1"
+      type="checkbox"
+      name="anonymousPreference"
+      value="yes"
+    />
+    <span
+      >I may want my story published anonymously if it is accepted later.</span
+    >
+  </label>
+  <input
+    type="text"
+    name="company"
+    tabindex="-1"
+    autocomplete="off"
+    class="hidden"
+  />
+  <label class="flex items-start gap-2 text-sm">
+    <input class="mt-1" type="checkbox" name="consent" value="yes" required />
+    <span>
+      I consent to {siteConfig.projectName} storing this interest message to follow
+      up. This is not publication consent.
+    </span>
+  </label>
+  <TurnstileWidget />
+  <button class="button button-primary w-fit" type="submit"
+    >Submit story interest</button
+  >
+  <FormStatus />
+</form>

@@ -1,0 +1,108 @@
+---
+interface Action {
+  href: string;
+  label: string;
+  variant?: "primary" | "secondary";
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description: string;
+  actions?: Action[];
+  status?: string;
+  compact?: boolean;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  actions = [],
+  status,
+  compact = false,
+} = Astro.props;
+---
+
+<section
+  class={`relative overflow-hidden ${compact ? "py-12" : "py-16 lg:py-24"}`}
+>
+  <div class="absolute inset-0 -z-10 opacity-70" aria-hidden="true">
+    <svg
+      class="h-full w-full"
+      viewBox="0 0 1200 520"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M-30 310c130-142 256-190 378-144 93 35 122 142 222 162 126 25 185-103 316-94 97 7 165 86 344 51"
+        fill="none"
+        stroke="#dcefeb"
+        stroke-width="42"
+        stroke-linecap="round"></path>
+      <path
+        d="M-42 380c154-98 287-113 400-44 95 59 184 68 268 28 129-61 230-75 302-41 88 42 173 34 254-24"
+        fill="none"
+        stroke="#f7e3df"
+        stroke-width="12"
+        stroke-linecap="round"></path>
+      <path
+        d="M72 122c220 52 402 48 548-12 144-59 315-49 514 31"
+        fill="none"
+        stroke="#f5ead3"
+        stroke-width="9"
+        stroke-linecap="round"></path>
+    </svg>
+  </div>
+  <div class="container grid gap-8 lg:grid-cols-[1fr_0.58fr] lg:items-center">
+    <div class="grid max-w-4xl gap-6">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 class="display-heading text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
+      <p class="measure text-xl text-ink-800">{description}</p>
+      {
+        actions.length > 0 && (
+          <div class="flex flex-wrap gap-3">
+            {actions.map((action) => (
+              <a
+                class={`button ${action.variant === "secondary" ? "button-secondary" : "button-primary"}`}
+                href={action.href}
+              >
+                {action.label}
+              </a>
+            ))}
+          </div>
+        )
+      }
+      {
+        status && (
+          <p class="max-w-2xl rounded-md border border-teal-700/18 bg-white/72 px-4 py-3 text-sm font-semibold text-ink-800">
+            {status}
+          </p>
+        )
+      }
+    </div>
+    <div class="hidden lg:block" aria-hidden="true">
+      <div class="relative aspect-square">
+        <svg viewBox="0 0 420 420" class="h-full w-full">
+          <circle cx="210" cy="210" r="172" fill="#e5f0ef" opacity="0.82"
+          ></circle>
+          <path
+            d="M73 246c52-85 113-119 183-102 50 12 73 50 90 93"
+            fill="none"
+            stroke="#176b65"
+            stroke-width="13"
+            stroke-linecap="round"></path>
+          <path
+            d="M86 288c68-41 126-50 173-27 34 17 68 20 102 10"
+            fill="none"
+            stroke="#bd5546"
+            stroke-width="6"
+            stroke-linecap="round"></path>
+          <circle cx="91" cy="246" r="13" fill="#f5ead3"></circle>
+          <circle cx="252" cy="145" r="13" fill="#fcfaf5"></circle>
+          <circle cx="344" cy="236" r="13" fill="#f7e3df"></circle>
+          <circle cx="207" cy="270" r="9" fill="#a86f12"></circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>

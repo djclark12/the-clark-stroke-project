@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="A calm connected path motif">
+  <rect width="1200" height="630" fill="#fcfaf5"/>
+  <path d="M82 394c110-152 214-214 312-186 118 34 129 178 260 191 132 13 203-114 358-104 50 3 91 19 126 44" fill="none" stroke="#176b65" stroke-width="18" stroke-linecap="round" opacity="0.88"/>
+  <path d="M99 454c150-86 264-93 342-22 75 69 162 80 260 33 107-51 191-65 252-41" fill="none" stroke="#bd5546" stroke-width="8" stroke-linecap="round" opacity="0.54"/>
+  <circle cx="390" cy="210" r="23" fill="#f5ead3"/>
+  <circle cx="650" cy="400" r="24" fill="#dcefeb"/>
+  <circle cx="1012" cy="296" r="24" fill="#f7e3df"/>
+  <text x="90" y="150" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#132238">[PROJECT_NAME]</text>
+  <text x="94" y="206" font-family="Arial, sans-serif" font-size="30" fill="#506477">Stroke education and family resources</text>
+</svg>

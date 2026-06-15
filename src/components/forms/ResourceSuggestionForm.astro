@@ -1,0 +1,93 @@
+---
+import FormStatus from "@/components/ui/FormStatus.astro";
+import { siteConfig } from "@/config/site";
+import TurnstileWidget from "./TurnstileWidget.astro";
+---
+
+<form
+  id="suggest-resource"
+  class="panel grid gap-5 p-5"
+  method="post"
+  action="/api/resource-suggestion"
+  data-enhanced-form
+>
+  <div class="grid gap-2">
+    <h2 class="text-2xl">Suggest a resource</h2>
+    <p class="hint">
+      Suggestions are reviewed before publication. Please do not submit private
+      medical information.
+    </p>
+  </div>
+  <div class="grid gap-4 md:grid-cols-2">
+    <div class="field">
+      <label for="suggest-name">Your name</label>
+      <input id="suggest-name" name="submitterName" maxlength="120" />
+    </div>
+    <div class="field">
+      <label for="suggest-email">Your email</label>
+      <input
+        id="suggest-email"
+        name="submitterEmail"
+        type="email"
+        maxlength="254"
+      />
+    </div>
+  </div>
+  <div class="field">
+    <label for="suggest-org">Organization or resource name</label>
+    <input id="suggest-org" name="organizationName" maxlength="180" required />
+  </div>
+  <div class="field">
+    <label for="suggest-url">Resource URL</label>
+    <input
+      id="suggest-url"
+      name="resourceUrl"
+      type="url"
+      maxlength="500"
+      required
+    />
+  </div>
+  <div class="field">
+    <label for="suggest-scope">Resource scope</label>
+    <select id="suggest-scope" name="resourceScope" required>
+      <option value="">Choose scope</option>
+      <option value="national">National</option>
+      <option value="state">State</option>
+      <option value="regional">Regional</option>
+      <option value="local">Local</option>
+      <option value="international">International</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="suggest-reason">Why should this be reviewed?</label>
+    <textarea id="suggest-reason" name="reason" maxlength="1200" required
+    ></textarea>
+  </div>
+  <div class="field">
+    <label for="suggest-relationship">Relationship disclosure</label>
+    <textarea
+      id="suggest-relationship"
+      name="relationshipDisclosure"
+      maxlength="800"
+      placeholder="Tell us if you work for, volunteer with, or receive compensation from this organization."
+    ></textarea>
+  </div>
+  <input
+    type="text"
+    name="company"
+    tabindex="-1"
+    autocomplete="off"
+    class="hidden"
+  />
+  <label class="flex items-start gap-2 text-sm">
+    <input class="mt-1" type="checkbox" name="consent" value="yes" required />
+    <span>
+      I consent to {siteConfig.projectName} storing this suggestion for resource review.
+    </span>
+  </label>
+  <TurnstileWidget />
+  <button class="button button-primary w-fit" type="submit"
+    >Suggest resource</button
+  >
+  <FormStatus />
+</form>

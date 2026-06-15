@@ -1,0 +1,32 @@
+---
+import PageHero from "@/components/ui/PageHero.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title="Community Guidelines Draft"
+  description="Starter community guidelines draft requiring review."
+>
+  <PageHero
+    compact
+    eyebrow="Starter draft requiring review"
+    title="Community guidelines"
+    description="A calm, respectful standard for future story, volunteer, and community participation."
+  />
+  <article class="container section-band grid gap-5">
+    <p class="panel bg-gold-100/70 p-4 font-bold">
+      This is a starter draft requiring review before launch.
+    </p>
+    <ul class="grid gap-3">
+      <li>
+        Respect stroke survivors, caregivers, families, and professionals.
+      </li>
+      <li>Do not submit private medical information.</li>
+      <li>Do not present personal experience as medical advice.</li>
+      <li>Disclose conflicts of interest when suggesting resources.</li>
+      <li>Stories require consent and editorial review before publication.</li>
+    </ul>
+  </article>
+</BaseLayout>

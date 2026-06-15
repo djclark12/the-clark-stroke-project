@@ -1,0 +1,107 @@
+---
+import ProjectStatusNotice from "@/components/ui/ProjectStatusNotice.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+
+export const prerender = true;
+
+const principles = [
+  "Dignity",
+  "Clarity",
+  "Accessibility",
+  "Trustworthy information",
+  "Respect for individual recovery experiences",
+  "Community collaboration",
+  "Privacy",
+  "Accountability",
+];
+---
+
+<BaseLayout
+  title="About"
+  description={`Learn about the mission, status, and guiding principles for ${siteConfig.projectName}.`}
+>
+  <PageHero
+    compact
+    eyebrow="About"
+    title="Clear stroke education and family resources, built with care"
+    description={siteConfig.projectStatus}
+  />
+
+  <section class="container section-band grid gap-10">
+    <div class="grid gap-8 lg:grid-cols-2">
+      <div class="grid gap-4">
+        <h2 class="font-serif text-3xl">Mission</h2>
+        <p>
+          {siteConfig.projectName} helps stroke survivors, caregivers, and family
+          members find clear education, reputable resources, and practical next steps
+          without replacing professional medical, legal, financial, or mental-health
+          advice.
+        </p>
+      </div>
+      <div class="grid gap-4">
+        <h2 class="font-serif text-3xl">Vision</h2>
+        <p>
+          The long-term vision is a resource community that makes stroke
+          recovery navigation easier, more humane, and more accessible for
+          families in
+          {` ${siteConfig.location}`}.
+        </p>
+      </div>
+    </div>
+
+    <ProjectStatusNotice />
+
+    <section class="grid gap-5">
+      <SectionHeading title="Guiding principles" />
+      <ul class="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+        {
+          principles.map((principle) => (
+            <li class="panel p-4 font-bold text-ink-950">{principle}</li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="grid gap-5 lg:grid-cols-3">
+      <div class="panel p-5">
+        <h2 class="mb-3 text-2xl">Who the project serves</h2>
+        <p>
+          Stroke survivors, caregivers, family members, support people, and
+          community professionals looking for reliable starting points.
+        </p>
+      </div>
+      <div class="panel p-5">
+        <h2 class="mb-3 text-2xl">What it does today</h2>
+        <p>
+          Publishes plain-language education, a reviewed resource directory,
+          caregiver planning tools, and pathways for involvement.
+        </p>
+      </div>
+      <div class="panel p-5">
+        <h2 class="mb-3 text-2xl">What it hopes to become</h2>
+        <p>
+          A more complete support network with verified local resources,
+          clinically reviewed guides, stories with consent, and community
+          partnerships when they are formally confirmed.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-mist-100 p-6">
+      <h2 class="mb-3 font-serif text-3xl">Transparency</h2>
+      <p class="measure">
+        The project will clearly label draft content, disclose its current legal
+        status, avoid tax-deductibility claims, publish only verified resources,
+        and correct outdated information when it is reported.
+      </p>
+    </section>
+
+    <div class="flex flex-wrap gap-3">
+      <a class="button button-primary" href="/contact">Contact the project</a>
+      <a class="button button-secondary" href="/our-story">Read our story</a>
+    </div>
+  </section>
+</BaseLayout>

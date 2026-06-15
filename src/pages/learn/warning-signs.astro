@@ -1,0 +1,123 @@
+---
+import Breadcrumbs from "@/components/ui/Breadcrumbs.astro";
+import EmergencyCallout from "@/components/ui/EmergencyCallout.astro";
+import MedicalDisclaimer from "@/components/ui/MedicalDisclaimer.astro";
+import PrintButton from "@/components/ui/PrintButton.astro";
+import ReviewMetadata from "@/components/ui/ReviewMetadata.astro";
+import ShareButton from "@/components/ui/ShareButton.astro";
+import SourceList from "@/components/ui/SourceList.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { breadcrumbStructuredData } from "@/lib/seo/metadata";
+
+export const prerender = true;
+
+const fast = [
+  {
+    letter: "B",
+    label: "Balance",
+    text: "Sudden trouble with balance or coordination.",
+  },
+  {
+    letter: "E",
+    label: "Eyes",
+    text: "Sudden vision trouble in one or both eyes.",
+  },
+  { letter: "F", label: "Face", text: "Face drooping or uneven smile." },
+  {
+    letter: "A",
+    label: "Arm",
+    text: "Arm weakness, numbness, or one arm drifting down.",
+  },
+  {
+    letter: "S",
+    label: "Speech",
+    text: "Slurred speech, confusion, or trouble speaking.",
+  },
+  { letter: "T", label: "Time", text: "Time to call 911 immediately." },
+];
+const sources = [
+  {
+    label: "American Stroke Association: Stroke symptoms",
+    url: "https://www.stroke.org/en/about-stroke/stroke-symptoms",
+  },
+  {
+    label: "Centers for Disease Control and Prevention: Stroke",
+    url: "https://www.cdc.gov/stroke/",
+  },
+];
+---
+
+<BaseLayout
+  title="Stroke Warning Signs"
+  description="B.E. F.A.S.T. stroke warning signs and emergency instructions."
+  structuredData={breadcrumbStructuredData([
+    { href: "/", label: "Home" },
+    { href: "/learn", label: "Learn" },
+    { href: "/learn/warning-signs", label: "Warning Signs" },
+  ])}
+>
+  <Breadcrumbs
+    items={[
+      { href: "/learn", label: "Learn" },
+      { href: "/learn/warning-signs", label: "Warning signs" },
+    ]}
+  />
+  <EmergencyCallout />
+  <article class="container section-band grid gap-8">
+    <header class="grid gap-5">
+      <p class="eyebrow">Emergency information</p>
+      <h1 class="font-serif text-4xl sm:text-5xl">
+        Stroke warning signs: B.E. F.A.S.T.
+      </h1>
+      <p class="measure text-xl text-ink-800">
+        <!-- CLINICAL REVIEW REQUIRED BEFORE PUBLICATION -->
+        Stroke symptoms may appear suddenly. If you notice possible signs of stroke,
+        call emergency services. Do not drive yourself or wait to see whether symptoms
+        improve.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <PrintButton />
+        <ShareButton
+          title="Stroke warning signs"
+          text="Review B.E. F.A.S.T. warning signs and call 911 for possible stroke symptoms."
+        />
+      </div>
+    </header>
+
+    <section class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {
+        fast.map((item) => (
+          <article class="panel grid gap-3 p-5">
+            <span class="grid size-12 place-items-center rounded-md bg-coral-700 text-2xl font-black text-white">
+              {item.letter}
+            </span>
+            <h2 class="text-2xl">{item.label}</h2>
+            <p>{item.text}</p>
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="grid gap-4">
+      <h2 class="font-serif text-3xl">What to do</h2>
+      <ul class="grid gap-3">
+        <li>Call 911 in the United States or your local emergency number.</li>
+        <li>
+          Note the time symptoms began or when the person was last known well.
+        </li>
+        <li>
+          Do not give food, drink, or medication unless emergency responders or
+          a clinician instructs you.
+        </li>
+        <li>
+          Keep emergency instructions visible; do not hide them behind a
+          disclosure or animation.
+        </li>
+      </ul>
+    </section>
+
+    <ReviewMetadata reviewer="[CLINICAL REVIEWER NAME]" />
+    <MedicalDisclaimer />
+    <SourceList sources={sources} />
+  </article>
+</BaseLayout>

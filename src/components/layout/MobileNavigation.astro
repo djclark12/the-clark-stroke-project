@@ -1,0 +1,115 @@
+---
+import { navigation } from "@/config/site";
+---
+
+<div data-mobile-menu class="md:hidden">
+  <button
+    type="button"
+    class="button button-secondary"
+    data-menu-open
+    aria-haspopup="dialog"
+    aria-controls="mobile-navigation"
+  >
+    Menu
+  </button>
+  <div
+    id="mobile-navigation"
+    class="fixed inset-0 z-40 hidden bg-ink-950/40 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+    data-menu-panel
+  >
+    <div
+      class="ml-auto grid max-w-sm gap-6 rounded-lg bg-ivory-50 p-5 shadow-2xl"
+    >
+      <div class="flex items-center justify-between gap-4">
+        <p class="font-bold text-ink-950">Navigation</p>
+        <button type="button" class="button button-secondary" data-menu-close>
+          Close
+        </button>
+      </div>
+      <nav aria-label="Mobile">
+        <ul class="grid gap-2">
+          {
+            navigation.map((item) => (
+              <li>
+                <a
+                  class="block rounded-md px-3 py-3 font-bold text-ink-950 no-underline hover:bg-teal-100"
+                  href={item.href}
+                  aria-current={
+                    Astro.url.pathname.startsWith(item.href)
+                      ? "page"
+                      : undefined
+                  }
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <a class="button button-primary" href="/resources">Find Resources</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const openButton = document.querySelector<HTMLElement>("[data-menu-open]");
+  const closeButton = document.querySelector<HTMLElement>("[data-menu-close]");
+  const panel = document.querySelector<HTMLElement>("[data-menu-panel]");
+  let previousFocus: Element | null = null;
+
+  function focusableElements() {
+    if (!panel) return [];
+    return Array.from(
+      panel.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+      ),
+    );
+  }
+
+  function openMenu() {
+    if (!panel || !openButton) return;
+    previousFocus = document.activeElement;
+    panel.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    openButton.setAttribute("aria-expanded", "true");
+    focusableElements()[0]?.focus();
+  }
+
+  function closeMenu() {
+    if (!panel || !openButton) return;
+    panel.classList.add("hidden");
+    document.body.style.overflow = "";
+    openButton.setAttribute("aria-expanded", "false");
+    if (previousFocus instanceof HTMLElement) previousFocus.focus();
+  }
+
+  openButton?.addEventListener("click", openMenu);
+  closeButton?.addEventListener("click", closeMenu);
+  panel?.addEventListener("click", (event) => {
+    if (event.target === panel) closeMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (!panel || panel.classList.contains("hidden")) return;
+    if (event.key === "Escape") {
+      closeMenu();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items = focusableElements();
+    if (items.length === 0) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (!first || !last) return;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+</script>

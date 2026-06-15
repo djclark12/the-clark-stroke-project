@@ -1,0 +1,34 @@
+---
+interface Props {
+  reviewed?: Date;
+  reviewer?: string;
+  updated?: Date;
+}
+
+const {
+  reviewed,
+  reviewer = "[CLINICAL REVIEWER NAME]",
+  updated,
+} = Astro.props;
+const dateFormatter = new Intl.DateTimeFormat("en", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+});
+---
+
+<aside class="panel grid gap-2 p-4 text-sm text-ink-600">
+  <p>
+    <strong class="text-ink-950">Last medically reviewed:</strong>
+    {reviewed ? dateFormatter.format(reviewed) : "Clinical review pending"}
+  </p>
+  <p><strong class="text-ink-950">Reviewer:</strong> {reviewer}</p>
+  {
+    updated && (
+      <p>
+        <strong class="text-ink-950">Updated:</strong>{" "}
+        {dateFormatter.format(updated)}
+      </p>
+    )
+  }
+</aside>

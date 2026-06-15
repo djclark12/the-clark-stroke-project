@@ -1,0 +1,32 @@
+---
+import PageHero from "@/components/ui/PageHero.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title="Accessibility"
+  description="Accessibility statement and feedback process."
+>
+  <PageHero
+    compact
+    eyebrow="Accessibility"
+    title="Accessibility commitment"
+    description="The project is designed to meet WCAG 2.2 Level AA and to improve through testing and feedback."
+  />
+  <article class="container section-band grid gap-5">
+    <p>
+      The site includes semantic structure, skip links, visible focus states,
+      keyboard navigation, readable type, reduced-motion support, print styles,
+      and automated axe tests.
+    </p>
+    <p>
+      Automated tests are not a complete accessibility audit. To report a
+      barrier, contact <a href={`mailto:${siteConfig.contactEmail}`}
+        >{siteConfig.contactEmail}</a
+      >.
+    </p>
+  </article>
+</BaseLayout>

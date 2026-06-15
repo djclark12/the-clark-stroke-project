@@ -1,0 +1,65 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "the-clark-stroke-project",
+  "compatibility_date": "2026-06-15",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+  },
+  "observability": {
+    "enabled": true,
+  },
+  "vars": {
+    "PUBLIC_SITE_URL": "https://[DOMAIN_NAME]",
+    "PUBLIC_TURNSTILE_SITE_KEY": "[TURNSTILE_SITE_KEY]",
+    "CLOUDFLARE_WEB_ANALYTICS_TOKEN": "[WEB_ANALYTICS_TOKEN]",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "stroke-resource-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "stroke-resource-media-placeholder",
+    },
+  ],
+  "env": {
+    "preview": {
+      "name": "the-clark-stroke-project-preview",
+      "vars": {
+        "PUBLIC_SITE_URL": "https://preview.[DOMAIN_NAME]",
+        "PUBLIC_TURNSTILE_SITE_KEY": "[PREVIEW_TURNSTILE_SITE_KEY]",
+        "NOINDEX_PREVIEW": "true",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "stroke-resource-db-preview",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations",
+        },
+      ],
+    },
+    "production": {
+      "name": "the-clark-stroke-project",
+      "vars": {
+        "PUBLIC_SITE_URL": "https://[DOMAIN_NAME]",
+        "PUBLIC_TURNSTILE_SITE_KEY": "[PRODUCTION_TURNSTILE_SITE_KEY]",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "stroke-resource-db-production",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations",
+        },
+      ],
+    },
+  },
+}

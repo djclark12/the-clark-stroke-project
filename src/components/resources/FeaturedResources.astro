@@ -1,0 +1,28 @@
+---
+import ResourceCard from "@/components/resources/ResourceCard.astro";
+import EmptyState from "@/components/ui/EmptyState.astro";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  resources: CollectionEntry<"resources">[];
+}
+
+const { resources } = Astro.props;
+---
+
+{
+  resources.length > 0 ? (
+    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {resources.map((resource) => (
+        <ResourceCard resource={resource} compact />
+      ))}
+    </div>
+  ) : (
+    <EmptyState
+      title="Featured resources are being reviewed"
+      message="The project will publish resources only after review. The directory structure is ready for verified entries."
+      actionHref="/resources"
+      actionLabel="Visit the directory"
+    />
+  )
+}

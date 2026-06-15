@@ -1,0 +1,77 @@
+---
+import GuideCard from "@/components/ui/GuideCard.astro";
+import MedicalDisclaimer from "@/components/ui/MedicalDisclaimer.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export const prerender = true;
+
+const guides = [
+  {
+    href: "/learn/what-is-a-stroke",
+    title: "What is a stroke?",
+    description:
+      "A plain-language overview of common stroke terms and why rapid care matters.",
+  },
+  {
+    href: "/learn/warning-signs",
+    title: "Warning signs",
+    description:
+      "B.E. F.A.S.T. signs, emergency instructions, and printable reminders.",
+  },
+  {
+    href: "/learn/hospital-and-discharge",
+    title: "What happens at the hospital?",
+    description:
+      "Questions to ask, information to write down, and discharge planning prompts.",
+  },
+  {
+    href: "/learn/hospital-and-discharge#questions",
+    title: "Questions to ask care teams",
+    description:
+      "A practical question list for rounds, therapy planning, and follow-up.",
+  },
+  {
+    href: "/learn/hospital-and-discharge#discharge",
+    title: "Preparing for discharge",
+    description:
+      "Medication-list, appointment, equipment, and transportation reminders.",
+  },
+  {
+    href: "/resources?topic=General%20stroke%20education",
+    title: "Reliable health-information sources",
+    description:
+      "Reviewed external resources from public-health and stroke organizations.",
+  },
+  {
+    href: "/recovery",
+    title: "Common effects of stroke",
+    description:
+      "Recovery topics including mobility, speech, cognition, fatigue, and emotions.",
+  },
+  {
+    href: "/resources",
+    title: "Glossary and resource directory",
+    description:
+      "Use the directory to locate education, support, and community-service links.",
+  },
+];
+---
+
+<BaseLayout
+  title="Learn"
+  description="Plain-language stroke education, warning signs, hospital questions, and trusted source links."
+>
+  <PageHero
+    compact
+    eyebrow="Learn"
+    title="Stroke information in clear language"
+    description="Start with emergency warning signs, then use practical guides to prepare better questions for qualified care teams."
+  />
+  <section class="container section-band grid gap-8">
+    <MedicalDisclaimer />
+    <div class="grid gap-5 md:grid-cols-2">
+      {guides.map((guide) => <GuideCard {...guide} />)}
+    </div>
+  </section>
+</BaseLayout>

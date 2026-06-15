@@ -1,0 +1,108 @@
+---
+import PageHero from "@/components/ui/PageHero.astro";
+import ProjectStatusNotice from "@/components/ui/ProjectStatusNotice.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+
+export const prerender = true;
+
+const timelineEntries: Array<{ title: string; text: string }> = [];
+---
+
+<BaseLayout
+  title="Our Story"
+  description={`The founder story behind ${siteConfig.projectName}, with placeholders for founder review.`}
+>
+  <PageHero
+    compact
+    eyebrow={`In honor of ${siteConfig.fatherName}`}
+    title="A personal reason to make stroke recovery easier to navigate"
+    description="This page is intentionally restrained until the founder adds and approves the family details."
+  />
+
+  <article class="container section-band grid gap-8">
+    <ProjectStatusNotice />
+
+    <section class="grid gap-4">
+      <h2 class="font-serif text-3xl">
+        Introduction to {siteConfig.fatherName}
+      </h2>
+      <p>
+        <!-- FOUNDER REVIEW REQUIRED -->
+        [FOUNDER: Add a short memory that captures who your father is beyond his stroke.]
+      </p>
+    </section>
+
+    <section class="grid gap-4">
+      <h2 class="font-serif text-3xl">The family experience</h2>
+      <p>
+        <!-- FOUNDER REVIEW REQUIRED -->
+        [FOUNDER: Describe the experience in your own words without adding dates,
+        diagnoses, medical details, or outcomes that should remain private.]
+      </p>
+    </section>
+
+    <section class="grid gap-4">
+      <h2 class="font-serif text-3xl">
+        What was difficult to understand or locate
+      </h2>
+      <p>
+        Families often need to understand unfamiliar terms, care settings,
+        discharge planning, rehabilitation options, transportation, benefits,
+        and emotional support at the same time. This project focuses on
+        organizing those questions.
+      </p>
+    </section>
+
+    <section class="grid gap-4">
+      <h2 class="font-serif text-3xl">Why this project was started</h2>
+      <p>
+        <!-- FOUNDER REVIEW REQUIRED -->
+        [FOUNDER: Add a concise explanation of why this project exists in honor of
+        your father and what you hope it can offer other families.]
+      </p>
+    </section>
+
+    <section class="grid gap-4">
+      <h2 class="font-serif text-3xl">
+        What the founder hopes families experience differently
+      </h2>
+      <p>
+        The goal is not to promise simple answers. It is to help families find
+        reliable information, prepare better questions, and feel less alone
+        while they work with qualified professionals and community resources.
+      </p>
+    </section>
+
+    {
+      timelineEntries.length > 0 && (
+        <section class="grid gap-4">
+          <h2 class="font-serif text-3xl">Timeline</h2>
+          <ol class="grid gap-3">
+            {timelineEntries.map((entry) => (
+              <li class="panel p-4">
+                <h3 class="text-xl">{entry.title}</h3>
+                <p>{entry.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    <section class="bg-teal-700 p-6 text-white">
+      <h2 class="font-serif text-3xl text-white">Invitation to participate</h2>
+      <p class="mt-3 max-w-3xl text-white/82">
+        If you have resource knowledge, accessibility expertise, clinical review
+        experience, or a caregiver or survivor perspective, you can express
+        interest in helping shape the project.
+      </p>
+      <a
+        class="button mt-5 bg-white text-teal-700 hover:bg-gold-100"
+        href="/get-involved"
+      >
+        Get involved
+      </a>
+    </section>
+  </article>
+</BaseLayout>

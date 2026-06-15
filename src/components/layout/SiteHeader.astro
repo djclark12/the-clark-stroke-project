@@ -1,0 +1,50 @@
+---
+import { navigation, siteConfig } from "@/config/site";
+import MobileNavigation from "./MobileNavigation.astro";
+---
+
+<header
+  class="no-print sticky top-0 z-30 border-b border-ink-950/10 bg-ivory-50/92 backdrop-blur"
+>
+  <div class="container flex min-h-20 items-center justify-between gap-5 py-3">
+    <a
+      class="group flex items-center gap-3 no-underline"
+      href="/"
+      aria-label="Home"
+    >
+      <span
+        class="grid size-11 place-items-center rounded-md bg-teal-700 text-lg font-black text-white"
+        aria-hidden="true"
+      >
+        {siteConfig.shortName.slice(1, 3) || "SP"}
+      </span>
+      <span class="grid leading-tight">
+        <span class="font-serif text-xl font-bold text-ink-950"
+          >{siteConfig.projectName}</span
+        >
+        <span class="text-sm font-semibold text-ink-600"
+          >{siteConfig.location}</span
+        >
+      </span>
+    </a>
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+      {
+        navigation.map((item) => (
+          <a
+            class="rounded-full px-3 py-2 text-sm font-bold text-ink-800 no-underline hover:bg-teal-100 hover:text-teal-700"
+            href={item.href}
+            aria-current={
+              Astro.url.pathname.startsWith(item.href) ? "page" : undefined
+            }
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="hidden items-center gap-2 md:flex">
+      <a class="button button-primary" href="/resources">Find Resources</a>
+    </div>
+    <MobileNavigation />
+  </div>
+</header>

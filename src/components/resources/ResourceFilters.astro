@@ -1,0 +1,102 @@
+---
+import {
+  audienceOptions,
+  resourceCategories,
+  resourceTypeOptions,
+} from "@/config/site";
+---
+
+<details class="panel p-4 md:open" open>
+  <summary class="cursor-pointer text-lg font-bold">Filters</summary>
+  <div class="mt-4 grid gap-5">
+    <fieldset class="grid gap-2">
+      <legend class="font-bold">Topic</legend>
+      {
+        resourceCategories.map((topic) => (
+          <label class="flex gap-2 text-sm">
+            <input type="checkbox" name="topic" value={topic} data-filter />
+            <span>{topic}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <fieldset class="grid gap-2">
+      <legend class="font-bold">Audience</legend>
+      {
+        audienceOptions.map((audience) => (
+          <label class="flex gap-2 text-sm">
+            <input
+              type="checkbox"
+              name="audience"
+              value={audience}
+              data-filter
+            />
+            <span>{audience}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <fieldset class="grid gap-2">
+      <legend class="font-bold">Resource type</legend>
+      {
+        resourceTypeOptions.map((type) => (
+          <label class="flex gap-2 text-sm">
+            <input type="checkbox" name="type" value={type} data-filter />
+            <span>{type}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <div class="field">
+      <label for="geography">Geography</label>
+      <select id="geography" name="geography" data-filter>
+        <option value="">Any scope</option>
+        <option value="national">National</option>
+        <option value="state">State</option>
+        <option value="regional">Regional</option>
+        <option value="local">Local</option>
+        <option value="international">International</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="cost">Cost</label>
+      <select id="cost" name="cost" data-filter>
+        <option value="">Any cost</option>
+        <option value="free">Free</option>
+        <option value="paid">Paid</option>
+        <option value="sliding-scale">Sliding scale</option>
+        <option value="varies">Varies</option>
+        <option value="unknown">Unknown</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="language">Language</label>
+      <select id="language" name="language" data-filter>
+        <option value="">Any language</option>
+        <option value="english">English</option>
+        <option value="spanish">Spanish</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="delivery">Remote or in-person</label>
+      <select id="delivery" name="delivery" data-filter>
+        <option value="">Any delivery</option>
+        <option value="online">Online</option>
+        <option value="phone">Phone</option>
+        <option value="in-person">In person</option>
+        <option value="hybrid">Hybrid</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sort">Sort by</label>
+      <select id="sort" name="sort" data-sort>
+        <option value="relevance">Relevance</option>
+        <option value="alpha">Alphabetical</option>
+        <option value="reviewed">Most recently reviewed</option>
+      </select>
+    </div>
+    <button type="button" class="button button-secondary" data-clear-filters>
+      Clear all filters
+    </button>
+  </div>
+</details>

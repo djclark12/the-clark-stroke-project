@@ -1,0 +1,82 @@
+---
+import Checklist from "@/components/ui/Checklist.astro";
+import MedicalDisclaimer from "@/components/ui/MedicalDisclaimer.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import PrintButton from "@/components/ui/PrintButton.astro";
+import ReviewMetadata from "@/components/ui/ReviewMetadata.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export const prerender = true;
+
+const writeDown = [
+  "Names and roles of care-team members",
+  "Current hospital unit and main contact number",
+  "Diagnosis terms the team uses",
+  "Medication changes and follow-up questions",
+  "Therapy recommendations and referrals",
+  "Discharge target date if available",
+];
+const discharge = [
+  "Medication list and purpose reviewed",
+  "Follow-up appointments scheduled or requested",
+  "Rehabilitation referral questions answered",
+  "Equipment and home-safety needs discussed",
+  "Transportation plan identified",
+  "Insurance authorization questions written down",
+  "Emergency contact information saved",
+];
+---
+
+<BaseLayout
+  title="Hospital and Discharge Guide"
+  description="Questions and printable checklists for hospital conversations and discharge planning after stroke."
+>
+  <PageHero
+    compact
+    eyebrow="Learn"
+    title="Hospital and discharge guide"
+    description="A practical worksheet for families preparing questions. It does not replace care-team guidance."
+  />
+  <article class="container section-band grid gap-8">
+    <MedicalDisclaimer />
+    <div class="no-print"><PrintButton /></div>
+    <Checklist
+      title="Information families may want to write down"
+      items={writeDown}
+    />
+    <section id="questions" class="grid gap-4">
+      <h2 class="font-serif text-3xl">Questions to ask before discharge</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="panel p-5">
+          <h3 class="mb-3 text-2xl">Care and medication</h3>
+          <ul class="grid gap-2">
+            <li>What symptoms should prompt urgent help?</li>
+            <li>
+              What medications changed, and who should we call with questions?
+            </li>
+            <li>What follow-up appointments are needed?</li>
+          </ul>
+        </div>
+        <div class="panel p-5">
+          <h3 class="mb-3 text-2xl">Rehabilitation and home</h3>
+          <ul class="grid gap-2">
+            <li>What therapy referrals are recommended?</li>
+            <li>What equipment or home changes may be needed?</li>
+            <li>What transportation barriers should be planned for?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="discharge">
+      <Checklist title="Discharge preparation checklist" items={discharge} />
+    </section>
+    <section class="panel p-5">
+      <h2 class="mb-3 text-2xl">Contact-information worksheet</h2>
+      <p class="hint">
+        Print this page and write down hospital, pharmacy, primary care,
+        therapy, transportation, and insurance contacts in one place.
+      </p>
+    </section>
+    <ReviewMetadata reviewer="[CLINICAL REVIEWER NAME]" />
+  </article>
+</BaseLayout>

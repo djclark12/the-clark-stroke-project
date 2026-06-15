@@ -1,0 +1,59 @@
+---
+import FormStatus from "@/components/ui/FormStatus.astro";
+import { siteConfig } from "@/config/site";
+import TurnstileWidget from "./TurnstileWidget.astro";
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<form
+  class={`grid gap-4 ${compact ? "text-white" : "panel p-5"}`}
+  method="post"
+  action="/api/newsletter"
+  data-enhanced-form
+>
+  <div class="grid gap-2">
+    <h2 class={compact ? "text-xl text-white" : "text-2xl"}>
+      Join project updates
+    </h2>
+    <p class={compact ? "text-sm text-white/76" : "hint"}>
+      Occasional updates about new resources, project progress, and ways to
+      help. Email address only. No medical information.
+    </p>
+  </div>
+  <div class="field">
+    <label for={compact ? "footer-newsletter-email" : "newsletter-email"}
+      >Email address</label
+    >
+    <input
+      id={compact ? "footer-newsletter-email" : "newsletter-email"}
+      name="email"
+      type="email"
+      inputmode="email"
+      autocomplete="email"
+      maxlength="254"
+      required
+    />
+  </div>
+  <input
+    type="text"
+    name="company"
+    tabindex="-1"
+    autocomplete="off"
+    class="hidden"
+  />
+  <label class="flex items-start gap-2 text-sm">
+    <input class="mt-1" type="checkbox" name="consent" value="yes" required />
+    <span>
+      I consent to receive project updates from {siteConfig.projectName}. I can
+      unsubscribe later. See the <a href="/privacy">privacy policy</a>.
+    </span>
+  </label>
+  <TurnstileWidget />
+  <button class="button button-primary w-fit" type="submit">Subscribe</button>
+  <FormStatus />
+</form>

@@ -1,0 +1,108 @@
+---
+import GuideCard from "@/components/ui/GuideCard.astro";
+import MedicalDisclaimer from "@/components/ui/MedicalDisclaimer.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export const prerender = true;
+
+const topics: Array<{
+  title: string;
+  description: string;
+  filterTopic: string;
+}> = [
+  {
+    title: "Physical rehabilitation",
+    description:
+      "Therapy plans may focus on strength, balance, mobility, or daily function.",
+    filterTopic: "Rehabilitation",
+  },
+  {
+    title: "Occupational therapy",
+    description:
+      "Support for dressing, bathing, cooking, work tasks, and home routines.",
+    filterTopic: "Rehabilitation",
+  },
+  {
+    title: "Speech and language",
+    description:
+      "Assessment and therapy may support speech, language, voice, or cognition.",
+    filterTopic: "Aphasia and communication",
+  },
+  {
+    title: "Aphasia and communication",
+    description:
+      "Communication changes can affect speaking, understanding, reading, or writing.",
+    filterTopic: "Aphasia and communication",
+  },
+  {
+    title: "Swallowing concerns",
+    description:
+      "Swallowing issues should be evaluated by qualified professionals.",
+    filterTopic: "Rehabilitation",
+  },
+  {
+    title: "Cognitive changes",
+    description:
+      "Memory, attention, planning, and processing speed may change after stroke.",
+    filterTopic: "Rehabilitation",
+  },
+  {
+    title: "Emotional and behavioral changes",
+    description:
+      "Mood, anxiety, frustration, and behavior changes deserve attention and support.",
+    filterTopic: "Mental and emotional health",
+  },
+  {
+    title: "Fatigue",
+    description:
+      "Post-stroke fatigue can be significant and may affect routines and planning.",
+    filterTopic: "Rehabilitation",
+  },
+  {
+    title: "Returning home",
+    description:
+      "Home setup, equipment, transportation, and follow-up care may need coordination.",
+    filterTopic: "Home accessibility",
+  },
+  {
+    title: "Adaptive equipment",
+    description:
+      "Equipment needs vary and should be matched to the person and environment.",
+    filterTopic: "Mobility and equipment",
+  },
+  {
+    title: "Long-term planning",
+    description:
+      "Support needs can continue to evolve beyond the early recovery period.",
+    filterTopic: "Caregiver support",
+  },
+];
+---
+
+<BaseLayout
+  title="Recovery"
+  description="A recovery hub for rehabilitation, communication, mobility, fatigue, emotional health, returning home, and long-term support."
+>
+  <PageHero
+    compact
+    eyebrow="Recovery"
+    title="Recovery may change over time"
+    description="Use these topics to organize questions and locate resources. Recovery varies, and this site does not prescribe exercises or treatment schedules."
+  />
+  <section class="container section-band grid gap-8">
+    <MedicalDisclaimer />
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        topics.map((topic) => (
+          <GuideCard
+            href={`/resources?topic=${encodeURIComponent(topic.filterTopic)}`}
+            title={topic.title}
+            description={topic.description}
+            meta="Recovery topic"
+          />
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

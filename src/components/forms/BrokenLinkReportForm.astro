@@ -1,0 +1,53 @@
+---
+import FormStatus from "@/components/ui/FormStatus.astro";
+import TurnstileWidget from "./TurnstileWidget.astro";
+
+interface Props {
+  resourceSlug?: string;
+}
+
+const { resourceSlug = "" } = Astro.props;
+---
+
+<form
+  class="panel grid gap-4 p-5"
+  method="post"
+  action="/api/broken-link"
+  data-enhanced-form
+>
+  <h2 class="text-2xl">Report an issue with this resource</h2>
+  <input type="hidden" name="resourceSlug" value={resourceSlug} />
+  <div class="field">
+    <label for="report-type">Issue type</label>
+    <select id="report-type" name="reportType" required>
+      <option value="">Choose an issue</option>
+      <option value="broken-link">Broken link</option>
+      <option value="outdated-information">Outdated information</option>
+      <option value="accessibility">Accessibility concern</option>
+      <option value="other">Other</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="report-notes">Notes</label>
+    <textarea id="report-notes" name="notes" maxlength="1000"></textarea>
+  </div>
+  <div class="field">
+    <label for="reporter-email">Email, optional</label>
+    <input
+      id="reporter-email"
+      name="reporterEmail"
+      type="email"
+      maxlength="254"
+    />
+  </div>
+  <input
+    type="text"
+    name="company"
+    tabindex="-1"
+    autocomplete="off"
+    class="hidden"
+  />
+  <TurnstileWidget />
+  <button class="button button-primary w-fit" type="submit">Send report</button>
+  <FormStatus />
+</form>

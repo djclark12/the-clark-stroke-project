@@ -1,0 +1,46 @@
+---
+import ContactForm from "@/components/forms/ContactForm.astro";
+import EmergencyCallout from "@/components/ui/EmergencyCallout.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import ProjectStatusNotice from "@/components/ui/ProjectStatusNotice.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Contact ${siteConfig.projectName} for general questions, resource suggestions, partnership, volunteer, media, feedback, or website issues.`}
+>
+  <PageHero
+    compact
+    eyebrow="Contact"
+    title="Contact the project"
+    description="This form is not for emergencies or personal medical advice. Expected response time: [RESPONSE_TIME_PLACEHOLDER]."
+  />
+  <EmergencyCallout
+    title="For possible stroke symptoms, call 911. Do not use this contact form."
+  />
+  <section class="container section-band grid gap-8 lg:grid-cols-[1fr_0.45fr]">
+    <ContactForm />
+    <aside class="grid gap-5 self-start">
+      <ProjectStatusNotice />
+      <div class="panel p-5">
+        <h2 class="mb-3 text-2xl">Alternative email</h2>
+        <p>
+          Email <a href={`mailto:${siteConfig.contactEmail}`}
+            >{siteConfig.contactEmail}</a
+          >. Do not send medical records or urgent medical questions.
+        </p>
+      </div>
+      <div class="panel p-5">
+        <h2 class="mb-3 text-2xl">Privacy notice</h2>
+        <p>
+          Contact submissions are stored so the project can respond. They are
+          not sold and should not include private medical information.
+        </p>
+      </div>
+    </aside>
+  </section>
+</BaseLayout>

@@ -1,0 +1,85 @@
+---
+import FormStatus from "@/components/ui/FormStatus.astro";
+import { siteConfig, volunteerInterestOptions } from "@/config/site";
+import TurnstileWidget from "./TurnstileWidget.astro";
+---
+
+<form
+  class="panel grid gap-5 p-5"
+  method="post"
+  action="/api/volunteer"
+  data-enhanced-form
+>
+  <div class="grid gap-2">
+    <h2 class="text-2xl">Volunteer interest</h2>
+    <p class="hint">
+      Submitting this form does not create employment, a formal volunteer
+      appointment, or a professional relationship.
+    </p>
+  </div>
+  <div class="grid gap-4 md:grid-cols-2">
+    <div class="field">
+      <label for="volunteer-name">Name</label>
+      <input
+        id="volunteer-name"
+        name="name"
+        autocomplete="name"
+        maxlength="120"
+        required
+      />
+    </div>
+    <div class="field">
+      <label for="volunteer-email">Email</label>
+      <input
+        id="volunteer-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        maxlength="254"
+        required
+      />
+    </div>
+  </div>
+  <div class="field">
+    <label for="volunteer-location">Location</label>
+    <input id="volunteer-location" name="location" maxlength="120" />
+  </div>
+  <fieldset class="grid gap-2">
+    <legend class="font-bold">Interest areas</legend>
+    {
+      volunteerInterestOptions.map((area) => (
+        <label class="flex gap-2">
+          <input type="checkbox" name="interestAreas" value={area} />
+          <span>{area}</span>
+        </label>
+      ))
+    }
+  </fieldset>
+  <div class="field">
+    <label for="volunteer-availability">Availability</label>
+    <input id="volunteer-availability" name="availability" maxlength="180" />
+  </div>
+  <div class="field">
+    <label for="volunteer-message">Message</label>
+    <textarea id="volunteer-message" name="message" maxlength="1600"></textarea>
+  </div>
+  <input
+    type="text"
+    name="company"
+    tabindex="-1"
+    autocomplete="off"
+    class="hidden"
+  />
+  <label class="flex items-start gap-2 text-sm">
+    <input class="mt-1" type="checkbox" name="consent" value="yes" required />
+    <span>
+      I consent to {siteConfig.projectName} storing this interest form for project
+      follow-up.
+    </span>
+  </label>
+  <TurnstileWidget />
+  <button class="button button-primary w-fit" type="submit"
+    >Submit interest</button
+  >
+  <FormStatus />
+</form>

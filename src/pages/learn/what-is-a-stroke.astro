@@ -1,0 +1,77 @@
+---
+import MedicalDisclaimer from "@/components/ui/MedicalDisclaimer.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import ReviewMetadata from "@/components/ui/ReviewMetadata.astro";
+import SourceList from "@/components/ui/SourceList.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export const prerender = true;
+
+const sections = [
+  {
+    title: "Basic definition",
+    text: "A stroke happens when blood flow to part of the brain is blocked or when bleeding occurs in or around the brain. Brain cells can be harmed when they do not get the oxygen and nutrients they need.",
+  },
+  {
+    title: "Ischemic stroke",
+    text: "An ischemic stroke is commonly described as a stroke caused by a blockage in a blood vessel supplying the brain.",
+  },
+  {
+    title: "Hemorrhagic stroke",
+    text: "A hemorrhagic stroke involves bleeding in or around the brain. Emergency medical evaluation is needed to understand what is happening.",
+  },
+  {
+    title: "Transient ischemic attack",
+    text: "A transient ischemic attack, sometimes called a TIA, can cause stroke-like symptoms that go away. It still requires urgent medical attention.",
+  },
+  {
+    title: "Why rapid treatment matters",
+    text: "Emergency teams need time-sensitive information, including when symptoms started. Treatments and decisions depend on the individual situation.",
+  },
+];
+const sources = [
+  {
+    label: "NINDS: Stroke",
+    url: "https://www.ninds.nih.gov/health-information/disorders/stroke",
+  },
+  { label: "CDC: Stroke", url: "https://www.cdc.gov/stroke/" },
+];
+---
+
+<BaseLayout
+  title="What Is a Stroke?"
+  description="A plain-language introduction to stroke, ischemic stroke, hemorrhagic stroke, and TIA."
+>
+  <PageHero
+    compact
+    eyebrow="Learn"
+    title="What is a stroke?"
+    description="A concise, plain-language overview for families. This content needs clinical review before launch."
+  />
+  <article class="container section-band grid gap-8">
+    <MedicalDisclaimer />
+    <!-- CLINICAL REVIEW REQUIRED BEFORE PUBLICATION -->
+    <div class="grid gap-5">
+      {
+        sections.map((section) => (
+          <section class="grid gap-3">
+            <h2 class="font-serif text-3xl">{section.title}</h2>
+            <p class="measure">{section.text}</p>
+          </section>
+        ))
+      }
+    </div>
+    <section class="panel p-5">
+      <h2 class="mb-3 text-2xl">
+        What this page cannot tell an individual visitor
+      </h2>
+      <p>
+        This page cannot determine whether symptoms are a stroke, identify a
+        stroke type, evaluate treatment options, or replace care from qualified
+        medical professionals.
+      </p>
+    </section>
+    <ReviewMetadata reviewer="[CLINICAL REVIEWER NAME]" />
+    <SourceList sources={sources} />
+  </article>
+</BaseLayout>

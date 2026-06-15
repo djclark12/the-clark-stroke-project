@@ -1,0 +1,69 @@
+---
+import EmptyState from "@/components/ui/EmptyState.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { formatDate } from "@/lib/dates";
+import { getCollection } from "astro:content";
+
+export const prerender = true;
+
+const updates = (await getCollection("updates"))
+  .filter((update) => !update.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const tags = Array.from(
+  new Set(updates.flatMap((update) => update.data.tags)),
+).sort();
+---
+
+<BaseLayout
+  title="Updates"
+  description="Project updates, resource guide announcements, founder notes, and volunteer opportunities."
+>
+  <PageHero
+    compact
+    eyebrow="Updates"
+    title="Project updates"
+    description="Published updates will appear here after review. Draft examples stay out of production."
+  />
+  <section class="container section-band grid gap-8">
+    <div class="flex flex-wrap gap-3">
+      {
+        tags.map((tag) => (
+          <a
+            class="button button-secondary"
+            href={`/updates?tag=${encodeURIComponent(tag)}`}
+          >
+            {tag}
+          </a>
+        ))
+      }
+      <a class="button button-secondary" href="/rss.xml">RSS feed</a>
+    </div>
+    {
+      updates.length > 0 ? (
+        <div class="grid gap-5">
+          {updates.map((update) => (
+            <article class="panel p-5">
+              <p class="text-sm font-bold text-teal-700">
+                {formatDate(update.data.date)}
+              </p>
+              <h2 class="mt-2 text-2xl">
+                <a href={`/updates/${update.id.replace(/\.mdx?$/, "")}`}>
+                  {update.data.title}
+                </a>
+              </h2>
+              <p class="mt-2 text-ink-800">{update.data.description}</p>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title="No public updates yet"
+          message="The content system is ready, but draft posts are excluded until they are reviewed and intentionally published."
+          actionHref="/get-involved"
+          actionLabel="Get involved"
+        />
+      )
+    }
+  </section>
+</BaseLayout>

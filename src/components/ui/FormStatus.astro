@@ -1,0 +1,11 @@
+---
+interface Props {
+  id?: string;
+}
+
+const { id = "form-status" } = Astro.props;
+---
+
+<div id={id} class="grid gap-2 text-sm" aria-live="polite" data-form-status>
+  <slot />
+</div>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  meta?: string;
+}
+
+const { href, title, description, meta } = Astro.props;
+---
+
+<article class="panel grid gap-3 p-5">
+  {meta && <p class="text-sm font-bold text-teal-700">{meta}</p>}
+  <h3 class="text-2xl">
+    <a class="text-ink-950 no-underline hover:text-teal-700" href={href}
+      >{title}</a
+    >
+  </h3>
+  <p class="text-ink-600">{description}</p>
+</article>
